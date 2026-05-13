@@ -28,6 +28,7 @@
                     colors: {
                         brand: {
                             blue: '#2563eb',
+                            orange: '#E65100',
                         }
                     },
                     fontFamily: {
@@ -144,6 +145,13 @@
             color: #2563eb;
             box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.1);
             transform: translateY(-2px);
+        }
+
+        #auth-role-merchant.selected {
+            border-color: #E65100;
+            background: rgba(230, 81, 0, 0.05);
+            color: #E65100;
+            box-shadow: 0 10px 20px -5px rgba(230, 81, 0, 0.1);
         }
 
         .auth-role-btn i {
@@ -711,14 +719,14 @@
             <div class="flex items-center gap-3">
                 <div class="relative">
                     <button onclick="toggleNotifications()"
-                        class="w-10 h-10 rounded-full bg-white shadow-sm border border-orange-100/50 hover:bg-orange-50 flex items-center justify-center text-[#E65100] transition">
+                        class="w-10 h-10 rounded-full bg-white shadow-sm border border-orange-200/50 hover:bg-orange-50 flex items-center justify-center text-[#E65100] transition">
                         <i class="far fa-bell text-base"></i>
                         <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
                     </button>
 
                     <div id="notif-dropdown"
-                        class="hidden fixed top-14 left-2 right-2 bg-white rounded-2xl shadow-xl border border-orange-100 overflow-hidden transform origin-top-right transition-all z-[70]">
-                        <div class="p-4 border-b border-orange-100 flex justify-between items-center">
+                        class="hidden fixed top-14 left-2 right-2 bg-white rounded-2xl shadow-xl border border-orange-200 overflow-hidden transform origin-top-right transition-all z-[70]">
+                        <div class="p-4 border-b border-orange-200 flex justify-between items-center">
                             <h4 class="font-bold text-sm text-slate-900">Latest Updates</h4>
                             <span class="text-xs text-[#E65100] font-semibold cursor-pointer">Mark all read</span>
                         </div>
@@ -768,7 +776,7 @@
 
 
     <!-- ================= CUSTOMER APP VIEW ================= -->
-    <div id="customer-view" class="hidden h-screen fade-in relative bg-[#FFF9F5] flex flex-col overflow-hidden">
+    <div id="customer-view" class="hidden h-screen fade-in relative bg-[#F0F4FF] flex flex-col overflow-hidden">
         <!-- Scrollable Content Container -->
         <div class="flex-1 overflow-y-auto pb-20 w-full relative bg-transparent hide-scrollbar">
             
@@ -779,42 +787,67 @@
                 
                 <!-- HOME TAB -->
                 <div id="cust-tab-home" class="animate-fade-in block">
+
+                    <!-- Welcome Banner -->
+                    <div class="relative bg-gradient-to-br from-[#0D47A1] via-[#1565C0] to-[#42A5F5] rounded-[2rem] p-5 mb-6 overflow-hidden shadow-lg shadow-blue-500/15">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/4"></div>
+                        <div class="absolute bottom-0 left-0 w-20 h-20 bg-white/10 rounded-full translate-y-1/2 -translate-x-1/4"></div>
+                        <div class="relative z-10">
+                            <p class="text-white/70 text-[11px] font-bold uppercase tracking-widest mb-1" id="home-greeting-date"></p>
+                            <h2 class="font-display font-bold text-xl text-white leading-tight mb-4" id="home-greeting-text">Welcome back! 👋</h2>
+                            <div class="flex gap-3">
+                                <div class="bg-white/15 backdrop-blur-sm rounded-xl px-4 py-2 flex-1 text-center">
+                                    <p class="text-lg font-black text-white" id="home-stat-shops">0</p>
+                                    <p class="text-[9px] font-bold text-white/60 uppercase tracking-widest">Shops</p>
+                                </div>
+                                <div class="bg-white/15 backdrop-blur-sm rounded-xl px-4 py-2 flex-1 text-center">
+                                    <p class="text-lg font-black text-white" id="home-stat-offers">0</p>
+                                    <p class="text-[9px] font-bold text-white/60 uppercase tracking-widest">Offers</p>
+                                </div>
+                                <div class="bg-white/15 backdrop-blur-sm rounded-xl px-4 py-2 flex-1 text-center">
+                                    <p class="text-lg font-black text-white">₹820</p>
+                                    <p class="text-[9px] font-bold text-white/60 uppercase tracking-widest">Saved</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- Search Bar -->
-                    <div class="relative mb-10">
-                        <i class="fas fa-search absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
-                        <input type="text" id="home-search-input" oninput="handleHomeSearch(this.value)" placeholder="Search shops..." class="w-full bg-white border border-orange-100 rounded-full py-4 pl-14 pr-6 text-base text-slate-900 focus:outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-50 transition shadow-sm font-medium">
+                    <div class="relative mb-8">
+                        <i class="fas fa-search absolute left-5 top-1/2 -translate-y-1/2 text-slate-500 text-lg"></i>
+                        <input type="text" id="home-search-input" oninput="handleHomeSearch(this.value)" placeholder="Search shops, products..." class="w-full bg-white border border-blue-200 rounded-full py-4 pl-14 pr-6 text-base text-slate-900 focus:outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-50 transition shadow-sm font-medium">
                     </div>
 
                     <!-- Category Quick Links -->
                     <div id="home-categories-section">
                         <div class="flex items-center justify-between mb-5">
                             <h3 class="font-display font-bold text-xl text-slate-900 tracking-tight">Categories</h3>
-                            <button onclick="switchCustomerTab('shops')" class="text-[11px] font-medium text-[#8B4513]">View All</button>
+                            <button onclick="switchCustomerTab('shops')" class="text-xs font-bold text-[#1565C0]">View All →</button>
                         </div>
                         <div class="flex justify-between overflow-x-auto pb-4 mb-6 hide-scrollbar px-1">
-                            <div class="flex flex-col items-center gap-2 cursor-pointer group" onclick="switchCustomerTab('shops'); setTimeout(() => filterShops('Electronics'), 50);">
-                                <div class="w-16 h-16 rounded-full bg-[#FFF0E5] flex items-center justify-center text-orange-500 text-2xl group-hover:scale-110 transition shadow-sm border border-orange-200/50">
-                                    <i class="fas fa-laptop text-orange-400"></i>
+                            <div class="flex flex-col items-center gap-3 cursor-pointer group" onclick="switchCustomerTab('shops'); setTimeout(() => filterShops('Electronics'), 50);">
+                                <div class="w-20 h-20 rounded-full bg-[#E8F0FE] flex items-center justify-center group-hover:scale-110 transition shadow-sm border border-blue-200/60">
+                                    <i class="fas fa-laptop text-3xl text-[#1565C0]"></i>
                                 </div>
-                                <span class="text-[9px] font-bold text-slate-700 tracking-widest uppercase">Electronics</span>
+                                <span class="text-[11px] font-bold text-slate-800 tracking-wide uppercase">Electronics</span>
                             </div>
-                            <div class="flex flex-col items-center gap-2 cursor-pointer group" onclick="switchCustomerTab('shops'); setTimeout(() => filterShops('Fashion'), 50);">
-                                <div class="w-16 h-16 rounded-full bg-[#F5EFFF] flex items-center justify-center text-blue-500 text-2xl group-hover:scale-110 transition shadow-sm border border-blue-200/50">
-                                    <i class="fas fa-tshirt text-indigo-400"></i>
+                            <div class="flex flex-col items-center gap-3 cursor-pointer group" onclick="switchCustomerTab('shops'); setTimeout(() => filterShops('Fashion'), 50);">
+                                <div class="w-20 h-20 rounded-full bg-[#F0EAFF] flex items-center justify-center group-hover:scale-110 transition shadow-sm border border-indigo-200/60">
+                                    <i class="fas fa-tshirt text-3xl text-indigo-600"></i>
                                 </div>
-                                <span class="text-[9px] font-bold text-slate-700 tracking-widest uppercase">Fashion</span>
+                                <span class="text-[11px] font-bold text-slate-800 tracking-wide uppercase">Fashion</span>
                             </div>
-                            <div class="flex flex-col items-center gap-2 cursor-pointer group" onclick="switchCustomerTab('shops'); setTimeout(() => filterShops('Groceries'), 50);">
-                                <div class="w-16 h-16 rounded-full bg-[#FCE8FF] flex items-center justify-center text-purple-500 text-2xl group-hover:scale-110 transition shadow-sm border border-purple-200/50">
-                                    <i class="fas fa-shopping-cart text-purple-500"></i>
+                            <div class="flex flex-col items-center gap-3 cursor-pointer group" onclick="switchCustomerTab('shops'); setTimeout(() => filterShops('Groceries'), 50);">
+                                <div class="w-20 h-20 rounded-full bg-[#F3E8FF] flex items-center justify-center group-hover:scale-110 transition shadow-sm border border-purple-200/60">
+                                    <i class="fas fa-shopping-cart text-3xl text-purple-600"></i>
                                 </div>
-                                <span class="text-[9px] font-bold text-slate-700 tracking-widest uppercase">Groceries</span>
+                                <span class="text-[11px] font-bold text-slate-800 tracking-wide uppercase">Groceries</span>
                             </div>
-                            <div class="flex flex-col items-center gap-2 cursor-pointer group" onclick="switchCustomerTab('shops'); setTimeout(() => filterShops('Food'), 50);">
-                                <div class="w-16 h-16 rounded-full bg-[#FFF0E5] flex items-center justify-center text-orange-400 text-2xl group-hover:scale-110 transition shadow-sm border border-orange-200/50">
-                                    <i class="fas fa-hamburger text-orange-500"></i>
+                            <div class="flex flex-col items-center gap-3 cursor-pointer group" onclick="switchCustomerTab('shops'); setTimeout(() => filterShops('Food'), 50);">
+                                <div class="w-20 h-20 rounded-full bg-[#E8F0FE] flex items-center justify-center group-hover:scale-110 transition shadow-sm border border-blue-200/60">
+                                    <i class="fas fa-hamburger text-3xl text-orange-600"></i>
                                 </div>
-                                <span class="text-[9px] font-bold text-slate-700 tracking-widest uppercase">Food</span>
+                                <span class="text-[11px] font-bold text-slate-800 tracking-wide uppercase">Food</span>
                             </div>
                         </div>
                     </div>
@@ -822,7 +855,7 @@
                     <!-- Maha Bachat Offers -->
                     <div id="customer-offers-section" class="mb-8 mt-4">
                         <div class="flex items-center gap-2 mb-4">
-                            <i class="fas fa-bolt text-[#E65100] text-xl"></i>
+                            <i class="fas fa-bolt text-[#1565C0] text-xl"></i>
                             <h3 class="font-display font-bold text-2xl text-slate-900">Maha Bachat Offers</h3>
                         </div>
                         
@@ -830,7 +863,7 @@
                             <!-- JS will inject campaigns here -->
                         </div>
                         <div class="flex justify-center mt-6 hidden" id="btn-view-all-offers-container">
-                            <button onclick="switchCustomerTab('offers')" class="px-6 py-3 bg-white border border-orange-200 text-[#E65100] font-bold text-xs uppercase tracking-widest rounded-full shadow-sm hover:shadow-md transition flex items-center gap-2">
+                            <button onclick="switchCustomerTab('offers')" class="px-6 py-3 bg-white border border-blue-200 text-[#1565C0] font-bold text-xs uppercase tracking-widest rounded-full shadow-sm hover:shadow-md transition flex items-center gap-2">
                                 View All Offers <i class="fas fa-arrow-right"></i>
                             </button>
                         </div>
@@ -840,7 +873,7 @@
                     <div class="mb-8">
                         <div class="flex items-center justify-between mb-4 mt-8">
                             <h3 id="home-shops-title" class="font-display font-bold text-2xl text-slate-900">Shops Near You</h3>
-                            <div id="home-shops-location" class="text-[12px] font-medium text-[#8B4513] flex items-center gap-1">
+                            <div id="home-shops-location" class="text-xs font-bold text-[#1565C0] flex items-center gap-1">
                                 <i class="fas fa-map-marker-alt"></i> Sonipat, Haryana
                             </div>
                         </div>
@@ -848,7 +881,7 @@
                             <!-- JS will inject mock shops here -->
                         </div>
                         <div class="flex justify-center mt-6" id="home-view-all-btn">
-                            <button onclick="switchCustomerTab('shops')" class="px-6 py-3 bg-white border border-orange-200 text-[#E65100] font-bold text-xs uppercase tracking-widest rounded-full shadow-sm hover:shadow-md transition flex items-center gap-2">
+                            <button onclick="switchCustomerTab('shops')" class="px-6 py-3 bg-white border border-blue-200 text-[#1565C0] font-bold text-xs uppercase tracking-widest rounded-full shadow-sm hover:shadow-md transition flex items-center gap-2">
                                 View All Shops <i class="fas fa-arrow-right"></i>
                             </button>
                         </div>
@@ -858,12 +891,12 @@
                 <!-- OFFERS TAB -->
                 <div id="cust-tab-offers" class="animate-fade-in hidden">
                     <div class="flex items-center gap-3 mb-6 mt-2">
-                        <button onclick="switchCustomerTab('home')" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-slate-200 transition shadow-sm border border-slate-200/50">
+                        <button onclick="switchCustomerTab('home')" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-slate-200 transition shadow-sm border border-slate-300/50">
                             <i class="fas fa-arrow-left"></i>
                         </button>
                         <div>
                             <h3 class="font-display font-bold text-2xl text-slate-900 tracking-tight">All Offers</h3>
-                            <p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Maha Bachat Deals</p>
+                            <p class="text-[11px] font-bold text-slate-600 uppercase tracking-widest">Maha Bachat Deals</p>
                         </div>
                     </div>
                     <div id="customer-all-offers-list" class="flex flex-col gap-4 pb-8">
@@ -874,18 +907,18 @@
                 <!-- STOREFRONT TAB -->
                 <div id="cust-tab-storefront" class="animate-fade-in hidden">
                     <div class="flex items-center gap-3 mb-4 mt-2">
-                        <button onclick="switchCustomerTab(window.lastCustomerTab || 'home')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-slate-600 shadow-sm border border-slate-100 hover:bg-slate-50 transition">
+                        <button onclick="switchCustomerTab(window.lastCustomerTab || 'home')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-slate-600 shadow-sm border border-slate-300 hover:bg-slate-50 transition">
                             <i class="fas fa-arrow-left"></i>
                         </button>
                     </div>
                     
-                    <div class="bg-white rounded-3xl p-5 mb-8 shadow-sm border border-slate-100 relative overflow-hidden">
-                        <div class="absolute top-0 right-0 w-32 h-32 bg-orange-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4 pointer-events-none"></div>
+                    <div class="bg-white rounded-3xl p-5 mb-8 shadow-sm border border-slate-300 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4 pointer-events-none"></div>
                         <div class="flex items-start gap-4 relative z-10">
                             <img id="storefront-img" src="" class="w-20 h-20 rounded-2xl object-cover shadow-sm bg-slate-100 shrink-0">
                             <div class="flex-1">
                                 <h2 id="storefront-title" class="font-display font-bold text-xl text-slate-900 leading-tight mb-1">Shop Name</h2>
-                                <p id="storefront-category" class="text-[10px] font-bold text-orange-500 uppercase tracking-widest mb-2">Category</p>
+                                <p id="storefront-category" class="text-xs font-bold text-[#1565C0] uppercase tracking-widest mb-2">Category</p>
                                 <div class="flex items-center gap-3 text-[11px] font-medium text-slate-500">
                                     <span class="flex items-center gap-1 bg-green-50 text-green-700 px-2 py-0.5 rounded border border-green-100"><span id="storefront-rating">4.5</span> <i class="fas fa-star text-[8px]"></i></span>
                                     <span class="flex items-center gap-1"><i class="fas fa-map-marker-alt"></i> <span id="storefront-distance">2 km</span></span>
@@ -907,11 +940,22 @@
 
                 <!-- SHOPS TAB -->
                 <div id="cust-tab-shops" class="animate-fade-in hidden">
-                    <div class="flex gap-2 overflow-x-auto pb-4 mb-2 hide-scrollbar">
-                        <button class="px-4 py-2 rounded-full bg-[#E65100] text-white text-xs font-bold whitespace-nowrap shadow-md shadow-orange-500/30">All Shops</button>
-                        <button class="px-4 py-2 rounded-full bg-slate-100 text-slate-600 text-xs font-bold whitespace-nowrap hover:bg-slate-200 transition">Electronics</button>
-                        <button class="px-4 py-2 rounded-full bg-slate-100 text-slate-600 text-xs font-bold whitespace-nowrap hover:bg-slate-200 transition">Fashion</button>
-                        <button class="px-4 py-2 rounded-full bg-slate-100 text-slate-600 text-xs font-bold whitespace-nowrap hover:bg-slate-200 transition">Top Rated</button>
+                    <div class="flex items-center gap-3 mb-4">
+                        <button onclick="switchCustomerTab('home')" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-slate-200 transition shadow-sm border border-slate-300/50 flex-shrink-0">
+                            <i class="fas fa-arrow-left text-sm"></i>
+                        </button>
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-slate-900 tracking-tight">Discover Shops</h3>
+                            <p class="text-[11px] font-bold text-slate-600 uppercase tracking-widest">Browse all stores near you</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 overflow-x-auto pb-4 mb-2 hide-scrollbar" id="shops-filter-bar">
+                        <button onclick="filterShops('All Shops')" class="shop-filter-btn px-4 py-2.5 rounded-full bg-[#1565C0] text-white text-xs font-bold whitespace-nowrap shadow-md shadow-blue-500/30">All Shops</button>
+                        <button onclick="filterShops('Electronics')" class="shop-filter-btn px-4 py-2.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold whitespace-nowrap hover:bg-slate-200 transition">Electronics</button>
+                        <button onclick="filterShops('Fashion')" class="shop-filter-btn px-4 py-2.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold whitespace-nowrap hover:bg-slate-200 transition">Fashion</button>
+                        <button onclick="filterShops('Groceries')" class="shop-filter-btn px-4 py-2.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold whitespace-nowrap hover:bg-slate-200 transition">Groceries</button>
+                        <button onclick="filterShops('Food')" class="shop-filter-btn px-4 py-2.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold whitespace-nowrap hover:bg-slate-200 transition">Food</button>
+                        <button onclick="filterShops('Top Rated')" class="shop-filter-btn px-4 py-2.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold whitespace-nowrap hover:bg-slate-200 transition">Top Rated</button>
                     </div>
                     <div id="cust-mock-shops-all" class="grid grid-cols-1 gap-4 pb-8">
                         <!-- JS will inject mock shops here -->
@@ -942,11 +986,11 @@
                     <!-- Record a Purchase -->
                     <div class="mb-6">
                         <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-4">Record a Purchase</h3>
-                        <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-100 dark:border-slate-700 shadow-sm space-y-3">
-                            <input type="text" id="purchase-shop-name" placeholder="Shop Name" class="w-full bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl py-3 px-4 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-blue transition font-medium">
+                        <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-300 dark:border-slate-700 shadow-sm space-y-3">
+                            <input type="text" id="purchase-shop-name" placeholder="Shop Name" class="w-full bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl py-3 px-4 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-blue transition font-medium">
                             <div class="flex gap-3">
-                                <input type="number" id="purchase-amount" placeholder="Amount (₹)" class="flex-1 bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl py-3 px-4 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-blue transition font-medium">
-                                <select id="purchase-category" class="flex-1 bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl py-3 px-4 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-blue transition font-medium">
+                                <input type="number" id="purchase-amount" placeholder="Amount (₹)" class="flex-1 bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl py-3 px-4 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-blue transition font-medium">
+                                <select id="purchase-category" class="flex-1 bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl py-3 px-4 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-blue transition font-medium">
                                     <option value="Electronics">Electronics</option>
                                     <option value="Fashion">Fashion</option>
                                     <option value="Groceries">Groceries</option>
@@ -954,7 +998,7 @@
                                     <option value="Other">Other</option>
                                 </select>
                             </div>
-                            <button onclick="window.recordPurchase()" class="w-full bg-[#E65100] text-white py-3 rounded-xl font-bold text-sm shadow-md shadow-orange-500/20 hover:bg-orange-600 transition active:scale-95">Record Purchase</button>
+                            <button onclick="window.recordPurchase()" class="w-full bg-[#1565C0] text-white py-3 rounded-xl font-bold text-sm shadow-md shadow-blue-500/20 hover:bg-orange-600 transition active:scale-95">Record Purchase</button>
                         </div>
                     </div>
 
@@ -973,12 +1017,12 @@
                 <div id="cust-tab-vault" class="animate-fade-in hidden">
                     <div class="flex flex-col gap-1 mb-6 mt-2">
                         <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-[#E65100] shadow-sm">
+                            <div class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-[#1565C0] shadow-sm">
                                 <i class="fas fa-shield-alt text-lg"></i>
                             </div>
                             <h3 class="font-display font-bold text-2xl text-slate-900 tracking-tight">Warranty Vault</h3>
                         </div>
-                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest pl-14">Secure & Auto-synced Receipts</p>
+                        <p class="text-[11px] font-bold text-slate-600 uppercase tracking-widest pl-14">Secure & Auto-synced Receipts</p>
                     </div>
                     
                     <div class="grid grid-cols-2 gap-3 mb-6">
@@ -990,11 +1034,11 @@
                         </button>
                     </div>
 
-                    <div id="add-warranty-form" class="hidden bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-100 dark:border-slate-700 shadow-sm space-y-3 mb-6">
+                    <div id="add-warranty-form" class="hidden bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-300 dark:border-slate-700 shadow-sm space-y-3 mb-6">
                         <h4 class="font-bold text-slate-900 dark:text-white text-sm">New Warranty</h4>
-                        <input type="text" id="warranty-item-name" placeholder="Item Name (e.g. Samsung TV)" class="w-full bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl py-3 px-4 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-blue transition font-medium">
-                        <input type="text" id="warranty-shop-name" placeholder="Purchased From (Shop Name)" class="w-full bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl py-3 px-4 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-blue transition font-medium">
-                        <select id="warranty-category" class="w-full bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl py-3 px-4 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-blue transition font-medium">
+                        <input type="text" id="warranty-item-name" placeholder="Item Name (e.g. Samsung TV)" class="w-full bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl py-3 px-4 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-blue transition font-medium">
+                        <input type="text" id="warranty-shop-name" placeholder="Purchased From (Shop Name)" class="w-full bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl py-3 px-4 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-blue transition font-medium">
+                        <select id="warranty-category" class="w-full bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl py-3 px-4 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-blue transition font-medium">
                             <option value="Electronics">Electronics</option>
                             <option value="Fashion">Fashion</option>
                             <option value="Appliance">Appliance</option>
@@ -1004,11 +1048,11 @@
                         <div class="flex gap-3">
                             <div class="flex-1">
                                 <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1 block">Purchase Date</label>
-                                <input type="date" id="warranty-purchase-date" class="w-full bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl py-3 px-4 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-blue transition font-medium">
+                                <input type="date" id="warranty-purchase-date" class="w-full bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl py-3 px-4 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-blue transition font-medium">
                             </div>
                             <div class="flex-1">
                                 <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1 block">Expiry Date</label>
-                                <input type="date" id="warranty-expiry-date" class="w-full bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl py-3 px-4 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-blue transition font-medium">
+                                <input type="date" id="warranty-expiry-date" class="w-full bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl py-3 px-4 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-blue transition font-medium">
                             </div>
                         </div>
                         <button onclick="window.addWarranty()" class="w-full bg-emerald-500 text-white py-3 rounded-xl font-bold text-sm shadow-md shadow-emerald-500/20 hover:bg-emerald-600 transition active:scale-95"><i class="fas fa-shield-alt mr-2"></i>Save Warranty</button>
@@ -1021,60 +1065,156 @@
 
                 <!-- PROFILE TAB -->
                 <div id="cust-tab-profile" class="animate-fade-in hidden pb-8">
-                    <div class="flex items-center gap-4 mb-8 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-[2rem] border border-slate-100 dark:border-slate-800">
-                        <div class="w-20 h-20 rounded-full bg-gradient-to-br from-orange-400 to-pink-500 p-1">
-                            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&h=150" class="w-full h-full rounded-full border-2 border-white dark:border-slate-900 object-cover" alt="User">
+                    
+                    <!-- Profile Hero Card -->
+                    <div class="relative bg-gradient-to-br from-[#1565C0] via-[#F57C00] to-[#FFB74D] rounded-[2rem] p-6 mb-6 overflow-hidden shadow-lg shadow-blue-500/20">
+                        <!-- Decorative circles -->
+                        <div class="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/4"></div>
+                        <div class="absolute bottom-0 left-0 w-24 h-24 bg-white/10 rounded-full translate-y-1/2 -translate-x-1/4"></div>
+                        
+                        <div class="relative z-10 flex items-center gap-4">
+                            <div class="w-20 h-20 rounded-full bg-white/20 p-1 shadow-lg">
+                                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&h=150" class="w-full h-full rounded-full border-2 border-white object-cover" alt="User">
+                            </div>
+                            <div class="flex-1">
+                                <h2 class="font-display font-bold text-2xl text-white leading-tight" id="cust-profile-name">Rahul Sharma</h2>
+                                <p class="text-sm text-white/80 font-medium mt-0.5">+91 98765 43210</p>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 bg-yellow-400/90 text-yellow-900 text-[10px] font-bold uppercase tracking-widest rounded-full shadow-sm">
+                                        <i class="fas fa-crown text-[9px]"></i> Gold Member
+                                    </span>
+                                </div>
+                            </div>
                         </div>
-                        <div>
-                            <h2 class="font-display font-bold text-2xl text-slate-900 dark:text-white" id="cust-profile-name">Rahul Sharma</h2>
-                            <p class="text-sm text-slate-500 font-medium">+91 98765 43210</p>
-                            <span class="inline-block mt-2 px-2 py-0.5 bg-yellow-100 text-yellow-700 text-[10px] font-bold uppercase tracking-widest rounded shadow-sm"><i class="fas fa-star text-xs"></i> Gold Member</span>
+
+                        <!-- Stats Row -->
+                        <div class="relative z-10 flex justify-between mt-6 pt-5 border-t border-white/20">
+                            <div class="text-center flex-1">
+                                <p class="text-xl font-black text-white" id="profile-stat-orders">12</p>
+                                <p class="text-[10px] font-bold text-white/70 uppercase tracking-widest mt-0.5">Orders</p>
+                            </div>
+                            <div class="w-px bg-white/20"></div>
+                            <div class="text-center flex-1">
+                                <p class="text-xl font-black text-white" id="profile-stat-shops">5</p>
+                                <p class="text-[10px] font-bold text-white/70 uppercase tracking-widest mt-0.5">Shops</p>
+                            </div>
+                            <div class="w-px bg-white/20"></div>
+                            <div class="text-center flex-1">
+                                <p class="text-xl font-black text-white" id="profile-stat-savings">₹820</p>
+                                <p class="text-[10px] font-bold text-white/70 uppercase tracking-widest mt-0.5">Saved</p>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="space-y-4">
-                        <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 overflow-hidden shadow-sm">
-                            <button class="w-full flex items-center justify-between p-4 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition">
-                                <div class="flex items-center gap-4">
-                                    <div class="w-10 h-10 rounded-full bg-[#FFF0E5] dark:bg-orange-900/30 flex items-center justify-center text-[#E65100]"><i class="fas fa-box"></i></div>
-                                    <span class="font-bold text-slate-700 dark:text-slate-200 text-sm">My Orders</span>
-                                </div>
-                                <i class="fas fa-chevron-right text-slate-400 text-xs"></i>
-                            </button>
-                            <div class="w-full h-px bg-slate-100 dark:bg-slate-700"></div>
-                            <button class="w-full flex items-center justify-between p-4 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition">
-                                <div class="flex items-center gap-4">
-                                    <div class="w-10 h-10 rounded-full bg-red-50 dark:bg-red-900/30 flex items-center justify-center text-red-500"><i class="fas fa-heart"></i></div>
-                                    <span class="font-bold text-slate-700 dark:text-slate-200 text-sm">Saved Offers & Shops</span>
-                                </div>
-                                <i class="fas fa-chevron-right text-slate-400 text-xs"></i>
-                            </button>
-                            <div class="w-full h-px bg-slate-100 dark:bg-slate-700"></div>
-                            <button class="w-full flex items-center justify-between p-4 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition">
-                                <div class="flex items-center gap-4">
-                                    <div class="w-10 h-10 rounded-full bg-green-50 dark:bg-green-900/30 flex items-center justify-center text-green-500"><i class="fas fa-map-marker-alt"></i></div>
-                                    <span class="font-bold text-slate-700 dark:text-slate-200 text-sm">Saved Addresses</span>
-                                </div>
-                                <i class="fas fa-chevron-right text-slate-400 text-xs"></i>
-                            </button>
-                        </div>
+                    <!-- Quick Actions -->
+                    <div class="grid grid-cols-3 gap-3 mb-6">
+                        <button onclick="switchCustomerTab('analytics')" class="bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200/60 rounded-2xl p-4 flex flex-col items-center gap-2 hover:shadow-md transition active:scale-95">
+                            <div class="w-11 h-11 rounded-full bg-emerald-100 flex items-center justify-center">
+                                <i class="fas fa-chart-line text-emerald-600 text-lg"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-slate-800">Spending</span>
+                        </button>
+                        <button onclick="switchCustomerTab('vault')" class="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200/60 rounded-2xl p-4 flex flex-col items-center gap-2 hover:shadow-md transition active:scale-95">
+                            <div class="w-11 h-11 rounded-full bg-blue-100 flex items-center justify-center">
+                                <i class="fas fa-shield-alt text-blue-600 text-lg"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-slate-800">Warranties</span>
+                        </button>
+                        <button class="bg-gradient-to-br from-pink-50 to-rose-50 border border-pink-200/60 rounded-2xl p-4 flex flex-col items-center gap-2 hover:shadow-md transition active:scale-95">
+                            <div class="w-11 h-11 rounded-full bg-pink-100 flex items-center justify-center">
+                                <i class="fas fa-heart text-pink-600 text-lg"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-slate-800">Favorites</span>
+                        </button>
+                    </div>
 
-                        <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 overflow-hidden shadow-sm">
-                            <button class="w-full flex items-center justify-between p-4 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition">
+                    <!-- Menu Section: Account -->
+                    <p class="text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-3 px-1">Account</p>
+                    <div class="space-y-2 mb-6">
+                        <div class="bg-white rounded-2xl border border-slate-300 overflow-hidden shadow-sm">
+                            <button class="w-full flex items-center justify-between p-4 hover:bg-blue-50/50 transition">
                                 <div class="flex items-center gap-4">
-                                    <div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-500"><i class="fas fa-cog"></i></div>
-                                    <span class="font-bold text-slate-700 dark:text-slate-200 text-sm">Settings</span>
+                                    <div class="w-11 h-11 rounded-xl bg-[#E8F0FE] flex items-center justify-center text-[#1565C0]"><i class="fas fa-box text-base"></i></div>
+                                    <div class="text-left">
+                                        <span class="font-bold text-slate-800 text-sm block">My Orders</span>
+                                        <span class="text-[11px] text-slate-500">Track and manage orders</span>
+                                    </div>
                                 </div>
                                 <i class="fas fa-chevron-right text-slate-400 text-xs"></i>
                             </button>
-                            <div class="w-full h-px bg-slate-100 dark:bg-slate-700"></div>
-                            <button onclick="window.authSignOut()" class="w-full flex items-center justify-between p-4 hover:bg-red-50 dark:hover:bg-red-900/20 transition group">
+                            <div class="w-full h-px bg-slate-300 ml-[4.5rem]"></div>
+                            <button class="w-full flex items-center justify-between p-4 hover:bg-blue-50/50 transition">
                                 <div class="flex items-center gap-4">
-                                    <div class="w-10 h-10 rounded-full bg-red-50 dark:bg-slate-700 group-hover:bg-red-100 flex items-center justify-center text-red-500 transition"><i class="fas fa-sign-out-alt"></i></div>
-                                    <span class="font-bold text-red-500 text-sm">Logout</span>
+                                    <div class="w-11 h-11 rounded-xl bg-red-50 flex items-center justify-center text-red-500"><i class="fas fa-heart text-base"></i></div>
+                                    <div class="text-left">
+                                        <span class="font-bold text-slate-800 text-sm block">Saved Offers & Shops</span>
+                                        <span class="text-[11px] text-slate-500">Your favorites & bookmarks</span>
+                                    </div>
                                 </div>
+                                <i class="fas fa-chevron-right text-slate-400 text-xs"></i>
+                            </button>
+                            <div class="w-full h-px bg-slate-300 ml-[4.5rem]"></div>
+                            <button class="w-full flex items-center justify-between p-4 hover:bg-blue-50/50 transition">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-11 h-11 rounded-xl bg-green-50 flex items-center justify-center text-green-600"><i class="fas fa-map-marker-alt text-base"></i></div>
+                                    <div class="text-left">
+                                        <span class="font-bold text-slate-800 text-sm block">Saved Addresses</span>
+                                        <span class="text-[11px] text-slate-500">Home, work & other</span>
+                                    </div>
+                                </div>
+                                <i class="fas fa-chevron-right text-slate-400 text-xs"></i>
                             </button>
                         </div>
+                    </div>
+
+                    <!-- Menu Section: Preferences -->
+                    <p class="text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-3 px-1">Preferences</p>
+                    <div class="space-y-2 mb-6">
+                        <div class="bg-white rounded-2xl border border-slate-300 overflow-hidden shadow-sm">
+                            <button class="w-full flex items-center justify-between p-4 hover:bg-blue-50/50 transition">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-11 h-11 rounded-xl bg-purple-50 flex items-center justify-center text-purple-600"><i class="fas fa-bell text-base"></i></div>
+                                    <div class="text-left">
+                                        <span class="font-bold text-slate-800 text-sm block">Notifications</span>
+                                        <span class="text-[11px] text-slate-500">Manage alerts & reminders</span>
+                                    </div>
+                                </div>
+                                <i class="fas fa-chevron-right text-slate-400 text-xs"></i>
+                            </button>
+                            <div class="w-full h-px bg-slate-300 ml-[4.5rem]"></div>
+                            <button class="w-full flex items-center justify-between p-4 hover:bg-blue-50/50 transition">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600"><i class="fas fa-cog text-base"></i></div>
+                                    <div class="text-left">
+                                        <span class="font-bold text-slate-800 text-sm block">Settings</span>
+                                        <span class="text-[11px] text-slate-500">App preferences & language</span>
+                                    </div>
+                                </div>
+                                <i class="fas fa-chevron-right text-slate-400 text-xs"></i>
+                            </button>
+                            <div class="w-full h-px bg-slate-300 ml-[4.5rem]"></div>
+                            <button class="w-full flex items-center justify-between p-4 hover:bg-blue-50/50 transition">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-11 h-11 rounded-xl bg-cyan-50 flex items-center justify-center text-cyan-600"><i class="fas fa-headset text-base"></i></div>
+                                    <div class="text-left">
+                                        <span class="font-bold text-slate-800 text-sm block">Help & Support</span>
+                                        <span class="text-[11px] text-slate-500">FAQ, chat & contact us</span>
+                                    </div>
+                                </div>
+                                <i class="fas fa-chevron-right text-slate-400 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Logout -->
+                    <button onclick="window.authSignOut()" class="w-full bg-white border-2 border-red-100 hover:bg-red-50 text-red-500 font-bold text-sm py-4 rounded-2xl flex items-center justify-center gap-2 transition active:scale-95 shadow-sm mb-4">
+                        <i class="fas fa-sign-out-alt"></i> Sign Out
+                    </button>
+
+                    <!-- App Info -->
+                    <div class="text-center pt-4 pb-2">
+                        <p class="text-[11px] font-bold text-slate-800 tracking-wide">Dukaan Saathi</p>
+                        <p class="text-[10px] text-slate-500 mt-1">Version 2.0 • Made with <i class="fas fa-heart text-red-400 text-[8px]"></i> in India</p>
                     </div>
                 </div>
 
@@ -1084,46 +1224,46 @@
             <!-- Customer Bottom Nav -->
             <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 flex items-center justify-around h-16 z-40 px-2 pb-safe">
                 <button onclick="switchCustomerTab('home')"
-                    class="flex flex-col items-center gap-1 text-[#E65100] transition-colors" id="cust-nav-home">
-                    <i class="fas fa-home text-lg"></i>
-                    <span class="text-[10px] font-bold">Home</span>
+                    class="flex flex-col items-center gap-1 text-[#1565C0] transition-colors" id="cust-nav-home">
+                    <i class="fas fa-home text-xl"></i>
+                    <span class="text-[11px] font-bold">Home</span>
                 </button>
                 <button onclick="switchCustomerTab('shops')"
-                    class="flex flex-col items-center gap-1 text-slate-400 transition-colors" id="cust-nav-shops">
-                    <i class="fas fa-store text-lg"></i>
-                    <span class="text-[10px] font-bold">Shops</span>
+                    class="flex flex-col items-center gap-1 text-slate-600 transition-colors" id="cust-nav-shops">
+                    <i class="fas fa-store text-xl"></i>
+                    <span class="text-[11px] font-bold">Shops</span>
                 </button>
                 <button onclick="switchCustomerTab('analytics')"
-                    class="flex flex-col items-center gap-1 text-slate-400 transition-colors" id="cust-nav-analytics">
-                    <i class="fas fa-chart-pie text-lg"></i>
-                    <span class="text-[10px] font-bold">Analytics</span>
+                    class="flex flex-col items-center gap-1 text-slate-600 transition-colors" id="cust-nav-analytics">
+                    <i class="fas fa-chart-pie text-xl"></i>
+                    <span class="text-[11px] font-bold">Analytics</span>
                 </button>
                 <button onclick="switchCustomerTab('vault')"
-                    class="flex flex-col items-center gap-1 text-slate-400 transition-colors" id="cust-nav-vault">
-                    <i class="fas fa-wallet text-lg"></i>
-                    <span class="text-[10px] font-bold">Vault</span>
+                    class="flex flex-col items-center gap-1 text-slate-600 transition-colors" id="cust-nav-vault">
+                    <i class="fas fa-wallet text-xl"></i>
+                    <span class="text-[11px] font-bold">Vault</span>
                 </button>
                 <button onclick="switchCustomerTab('profile')"
-                    class="flex flex-col items-center gap-1 text-slate-400 transition-colors" id="cust-nav-profile">
-                    <i class="fas fa-user text-lg"></i>
-                    <span class="text-[10px] font-bold">Profile</span>
+                    class="flex flex-col items-center gap-1 text-slate-600 transition-colors" id="cust-nav-profile">
+                    <i class="fas fa-user text-xl"></i>
+                    <span class="text-[11px] font-bold">Profile</span>
                 </button>
             </div>
 
         </div>
     </div>
 
-    <div id="merchant-view" class="hidden h-screen flex relative overflow-hidden bg-[#FFF9F5]">
+    <div id="merchant-view" class="hidden h-screen flex relative overflow-hidden bg-[#FFF5EE]">
 
 
         <aside
             class="hidden w-64 bg-white/80 backdrop-blur-md border-r border-orange-200/50 flex-col flex-shrink-0 z-30 shadow-lg">
 
-            <div class="p-4 border-b border-orange-100 dark:border-slate-700 flex items-center gap-3">
+            <div class="p-4 border-b border-orange-200 dark:border-slate-700 flex items-center gap-3">
                 <div
                     class="w-10 h-10 rounded-full bg-gradient-to-br from-[#E65100] to-[#F5A623] p-[2px] shadow-md flex items-center justify-center overflow-hidden">
                     <div id="sidebar-avatar-initials"
-                        class="hidden w-full h-full bg-[#FFF9F5] dark:bg-slate-800 flex items-center justify-center text-xs font-bold text-[#E65100] dark:text-[#E65100] uppercase">
+                        class="hidden w-full h-full bg-[#F0F4FF] dark:bg-slate-800 flex items-center justify-center text-xs font-bold text-[#E65100] dark:text-[#E65100] uppercase">
                         SE
                     </div>
                     <img id="sidebar-avatar-img" src="shop-avatar.png" class="rounded-full w-full h-full object-cover">
@@ -1174,7 +1314,7 @@
                 </div>
             </div>
 
-            <div class="p-4 border-t border-orange-100 dark:border-slate-700">
+            <div class="p-4 border-t border-orange-200 dark:border-slate-700">
                 <button onclick="authSignOut()"
                     class="w-full flex items-center justify-center gap-2 text-xs font-bold text-red-500 hover:text-red-600 hover:bg-red-50 py-2.5 rounded-xl transition">
                     <i class="fas fa-sign-out-alt"></i> Sign Out
@@ -1209,7 +1349,7 @@
 
                     <div class="grid grid-cols-2 gap-3">
                         <div
-                            class="bg-gradient-to-br from-white to-orange-50 dark:from-slate-800 dark:to-slate-800 p-4 rounded-2xl border border-orange-100 dark:border-slate-700 shadow-sm relative overflow-hidden group hover:border-[#E65100] transition-colors">
+                            class="bg-gradient-to-br from-white to-orange-50 dark:from-slate-800 dark:to-slate-800 p-4 rounded-2xl border border-orange-200 dark:border-slate-700 shadow-sm relative overflow-hidden group hover:border-[#E65100] transition-colors">
                             <div
                                 class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity text-[#E65100]">
                                 <i class="fas fa-indian-rupee-sign text-3xl"></i>
@@ -1239,14 +1379,14 @@
                         </div>
 
                         <div
-                            class="bg-gradient-to-br from-white to-blue-50 dark:from-slate-800 dark:to-slate-800 p-4 rounded-2xl border border-blue-100 dark:border-slate-700 shadow-sm relative overflow-hidden group hover:border-blue-500 transition-colors">
+                            class="bg-gradient-to-br from-white to-orange-50 dark:from-slate-800 dark:to-slate-800 p-4 rounded-2xl border border-orange-200 dark:border-slate-700 shadow-sm relative overflow-hidden group hover:border-[#E65100] transition-colors">
                             <div
-                                class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity text-blue-500">
+                                class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity text-[#E65100]">
                                 <i class="fas fa-users text-3xl"></i>
                             </div>
                             <p class="text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1">Unique
                                 Buyers</p>
-                            <h3 class="text-2xl font-black text-blue-500 dark:text-white" id="stat-customers">0</h3>
+                            <h3 class="text-2xl font-black text-[#E65100] dark:text-white" id="stat-customers">0</h3>
                             <div class="mt-3 flex items-center text-[9px] font-bold text-green-600 tracking-wider">
                                 <i class="fas fa-arrow-up mr-1 text-[9px]"></i> LIVE <span
                                     class="text-slate-400 ml-1">SALES</span>
@@ -1521,7 +1661,7 @@
                                 </div>
 
                                 <div
-                                    class="col-span-full pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-700 mt-2">
+                                    class="col-span-full pt-2 flex items-center justify-between border-t border-slate-200 dark:border-slate-700 mt-2">
                                     <button type="button" onclick="addProductRow()"
                                         class="text-[#E65100] hover:text-orange-700 font-bold text-xs uppercase tracking-wider flex items-center gap-2 px-3 py-1.5 rounded-lg hover:bg-[#FFF0E5] transition">
                                         <i class="fas fa-plus-circle"></i> Add Another Product
@@ -1538,7 +1678,7 @@
                             </div>
 
                             <div
-                                class="grid grid-cols-1 gap-5 mt-8 border-t border-slate-100 dark:border-slate-700 pt-6">
+                                class="grid grid-cols-1 gap-5 mt-8 border-t border-slate-200 dark:border-slate-700 pt-6">
 
 
                                 <div>
@@ -1667,25 +1807,25 @@
                     <!-- Stats Bar -->
                     <div class="grid grid-cols-2 gap-4">
                         <div
-                            class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-100 dark:border-slate-700 shadow-sm">
+                            class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
                             <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Total Folders
                             </p>
                             <h4 id="count-folders" class="text-xl font-bold text-slate-900 dark:text-white">0</h4>
                         </div>
                         <div
-                            class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-100 dark:border-slate-700 shadow-sm">
+                            class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
                             <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Total Files
                             </p>
                             <h4 id="count-files" class="text-xl font-bold text-slate-900 dark:text-white">0</h4>
                         </div>
                         <div
-                            class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-100 dark:border-slate-700 shadow-sm">
+                            class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
                             <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Active Notes
                             </p>
                             <h4 id="count-notes" class="text-xl font-bold text-slate-900 dark:text-white">0</h4>
                         </div>
                         <div
-                            class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-100 dark:border-slate-700 shadow-sm">
+                            class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
                             <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Team Members
                             </p>
                             <h4 id="count-members" class="text-xl font-bold text-slate-900 dark:text-white">0</h4>
@@ -1697,7 +1837,7 @@
                         <div class="space-y-6">
                             <!-- Folders List -->
                             <div
-                                class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm overflow-hidden">
+                                class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
                                 <div
                                     class="px-6 py-4 border-b border-slate-50 dark:border-slate-700 flex justify-between items-center">
                                     <h3 class="font-bold text-slate-900 dark:text-white text-sm">Folders</h3>
@@ -1720,7 +1860,7 @@
 
                             <!-- Files List -->
                             <div
-                                class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm overflow-hidden">
+                                class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
                                 <div
                                     class="px-6 py-4 border-b border-slate-50 dark:border-slate-700 flex justify-between items-center">
                                     <h3 class="font-bold text-slate-900 dark:text-white text-sm">Recent Files</h3>
@@ -1761,7 +1901,7 @@
                         <div class="space-y-6">
                             <!-- Notes Section -->
                             <div
-                                class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm overflow-hidden">
+                                class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
                                 <div
                                     class="px-6 py-4 border-b border-slate-50 dark:border-slate-700 flex justify-between items-center">
                                     <h3 class="font-bold text-slate-900 dark:text-white text-sm">Quick Notes</h3>
@@ -1783,7 +1923,7 @@
 
                             <!-- Team Members -->
                             <div
-                                class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm overflow-hidden">
+                                class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
                                 <div
                                     class="px-6 py-4 border-b border-slate-50 dark:border-slate-700 flex justify-between items-center">
                                     <h3 class="font-bold text-slate-900 dark:text-white text-sm">Team Members</h3>
@@ -2056,7 +2196,7 @@
                     </div>
 
                     <div class="grid grid-cols-1 gap-6 mb-8">
-                        <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm relative overflow-hidden group hover:-translate-y-1 transition duration-300">
+                        <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm relative overflow-hidden group hover:-translate-y-1 transition duration-300">
                             <div class="absolute top-0 right-0 w-24 h-24 bg-orange-500/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 group-hover:bg-orange-500/20 transition"></div>
                             <div class="w-10 h-10 rounded-xl bg-orange-50 dark:bg-orange-900/30 flex items-center justify-center text-orange-600 mb-4">
                                 <i class="fas fa-users"></i>
@@ -2064,7 +2204,7 @@
                             <h3 class="text-3xl font-display font-black text-slate-900 dark:text-white tracking-tight" id="team-stat-total">0</h3>
                             <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mt-1">Total Staff</p>
                         </div>
-                        <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm relative overflow-hidden group hover:-translate-y-1 transition duration-300">
+                        <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm relative overflow-hidden group hover:-translate-y-1 transition duration-300">
                             <div class="absolute top-0 right-0 w-24 h-24 bg-green-500/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 group-hover:bg-green-500/20 transition"></div>
                             <div class="w-10 h-10 rounded-xl bg-green-50 dark:bg-green-900/30 flex items-center justify-center text-green-600 mb-4">
                                 <i class="fas fa-user-check"></i>
@@ -2072,7 +2212,7 @@
                             <h3 class="text-3xl font-display font-black text-slate-900 dark:text-white tracking-tight" id="team-stat-present">0</h3>
                             <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mt-1">Present Today</p>
                         </div>
-                        <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm relative overflow-hidden group hover:-translate-y-1 transition duration-300">
+                        <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm relative overflow-hidden group hover:-translate-y-1 transition duration-300">
                             <div class="absolute top-0 right-0 w-24 h-24 bg-orange-500/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 group-hover:bg-orange-500/20 transition"></div>
                             <div class="w-10 h-10 rounded-xl bg-[#FFF0E5] dark:bg-orange-900/30 flex items-center justify-center text-[#E65100] mb-4">
                                 <i class="fas fa-wallet"></i>
@@ -2082,8 +2222,8 @@
                         </div>
                     </div>
 
-                    <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm overflow-hidden">
-                        <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/50 flex justify-between items-center">
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
+                        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/50 flex justify-between items-center">
                             <h3 class="font-bold text-slate-900 dark:text-white text-sm">Staff Directory</h3>
                         </div>
                         <div class="overflow-x-auto">
@@ -2178,7 +2318,7 @@
                                 class="block w-full border-gray-300 rounded-xl focus:ring-[#E65100] focus:border-[#E65100] p-3 border dark:bg-slate-900 dark:border-slate-700 dark:text-white">Shop No. 42, Sector 17, Chandigarh</textarea>
                         </div>
                         <div
-                            class="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800">
+                            class="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
                             <div>
                                 <h4 class="text-sm font-bold text-slate-900 dark:text-white">WhatsApp & Email Receipts
                                 </h4>
@@ -2327,7 +2467,7 @@
                 id="modal-content">
 
 
-                <div class="h-2 bg-brand-blue w-full"></div>
+                <div class="h-2 bg-[#E65100] w-full"></div>
 
 
                 <div class="bg-slate-50 border-b border-slate-200 p-8 pb-6 text-center relative">
@@ -2339,7 +2479,7 @@
                     </div>
 
                     <div
-                        class="w-16 h-16 rounded-2xl bg-white border border-slate-100 shadow-sm text-[#E65100] flex items-center justify-center mb-4 mx-auto">
+                        class="w-16 h-16 rounded-2xl bg-white border border-slate-200 shadow-sm text-[#E65100] flex items-center justify-center mb-4 mx-auto">
                         <i class="fas fa-store text-2xl"></i>
                     </div>
                     <h3 class="font-display font-bold text-2xl text-slate-900 mb-1" id="modal-shop">Store Name</h3>
@@ -2424,13 +2564,13 @@
             <div class="text-center">
                 <h3 class="font-display font-bold text-xl text-white mb-6">Scan Receipt QR</h3>
                 <div
-                    class="w-64 h-64 mx-auto bg-slate-800 rounded-2xl relative overflow-hidden border-2 border-brand-blue shadow-neon">
+                    class="w-64 h-64 mx-auto bg-slate-800 rounded-2xl relative overflow-hidden border-2 border-[#E65100] shadow-[0_0_15px_rgba(230,81,0,0.3)]">
                     <div
                         class="absolute inset-0 bg-[url('https://media.istockphoto.com/id/134129816/photo/qr-code.jpg?s=612x612&w=0&k=20&c=0K6v9i6y_0y6y_0y6y_0y6y_0y6y_0y6y')] bg-cover opacity-20">
                     </div>
 
                     <div
-                        class="absolute top-0 left-0 w-full h-1 bg-brand-blue shadow-[0_0_20px_rgba(37,99,235,1)] animate-[float_3s_ease-in-out_infinite]">
+                        class="absolute top-0 left-0 w-full h-1 bg-[#E65100] shadow-[0_0_20px_rgba(230,81,0,1)] animate-[float_3s_ease-in-out_infinite]">
                     </div>
                     <p
                         class="absolute inset-0 flex items-center justify-center text-xs text-[#E65100] font-bold tracking-widest uppercase">
@@ -2468,7 +2608,7 @@
                         <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Offer
                             Description</label>
                         <textarea id="campaign-desc"
-                            class="auth-input min-h-[100px] py-3 shadow-none focus:ring-1 focus:ring-blue-500"
+                            class="auth-input min-h-[100px] py-3 shadow-none focus:ring-1 focus:ring-[#E65100]"
                             placeholder="Describe your offer..." required></textarea>
                     </div>
                     <div>
@@ -2488,7 +2628,7 @@
                         </select>
                     </div>
                     <div class="pt-4">
-                        <button type="submit" class="auth-submit-btn" id="campaign-submit-btn">
+                        <button type="submit" class="w-full py-4 bg-[#E65100] text-white rounded-xl text-sm font-bold hover:bg-orange-700 transition shadow-lg shadow-orange-500/20" id="campaign-submit-btn">
                             Launch Campaign
                         </button>
                     </div>
@@ -2507,7 +2647,7 @@
             </div>
 
             <div
-                class="bg-white dark:bg-slate-800 rounded-[2rem] border border-slate-100 dark:border-slate-700 shadow-xl overflow-hidden reveal">
+                class="bg-white dark:bg-slate-800 rounded-[2rem] border border-slate-200 dark:border-slate-700 shadow-xl overflow-hidden reveal">
                 <div class="p-8">
                     <div class="flex flex-col gap-8 items-center mb-10">
                         <!-- Profile Image Section -->
@@ -2572,7 +2712,7 @@
                     </div>
 
                     <div
-                        class="pt-8 border-t border-slate-100 dark:border-slate-700 flex flex-col gap-4 justify-between items-center reveal">
+                        class="pt-8 border-t border-slate-200 dark:border-slate-700 flex flex-col gap-4 justify-between items-center reveal">
                         <div class="text-xs text-slate-400 text-center">
                             <p>Last login: Today at 02:45 PM</p>
                             <p>Member since: December 2023</p>
@@ -2588,7 +2728,7 @@
             <!-- Settings Snapshot -->
             <div class="mt-8 grid grid-cols-1 gap-6">
                 <div
-                    class="p-6 rounded-[2rem] bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 flex items-center gap-4 reveal">
+                    class="p-6 rounded-[2rem] bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center gap-4 reveal">
                     <div
                         class="w-12 h-12 rounded-2xl bg-slate-50 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300">
                         <i class="fas fa-shield-alt"></i>
@@ -2600,7 +2740,7 @@
                     </div>
                 </div>
                 <div
-                    class="p-6 rounded-[2rem] bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 flex items-center gap-4 reveal">
+                    class="p-6 rounded-[2rem] bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center gap-4 reveal">
                     <div
                         class="w-12 h-12 rounded-2xl bg-slate-50 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300">
                         <i class="fas fa-wallet"></i>
@@ -3466,7 +3606,7 @@
                         snap.forEach(docSnap => {
                             const data = docSnap.data();
                             const card = document.createElement('div');
-                            card.className = 'folder-card group bg-slate-50 dark:bg-slate-900/50 p-4 rounded-xl border border-slate-100 dark:border-slate-800 hover:border-blue-200 dark:hover:border-blue-900 transition cursor-pointer relative';
+                            card.className = 'folder-card group bg-slate-50 dark:bg-slate-900/50 p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-blue-200 dark:hover:border-blue-900 transition cursor-pointer relative';
                             card.innerHTML = `
                                 <div class="flex items-center gap-3">
                                     <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/20 flex items-center justify-center text-blue-600">
@@ -3585,7 +3725,7 @@
                         snap.forEach(docSnap => {
                             const data = docSnap.data();
                             const item = document.createElement('div');
-                            item.className = 'note-item p-3 bg-slate-50 dark:bg-slate-900/30 rounded-xl border border-slate-100 dark:border-slate-800 group';
+                            item.className = 'note-item p-3 bg-slate-50 dark:bg-slate-900/30 rounded-xl border border-slate-200 dark:border-slate-800 group';
                             item.innerHTML = `
                                 <div class="flex justify-between items-start mb-1">
                                     <p class="text-xs font-bold text-slate-800 dark:text-slate-200">${data.title}</p>
@@ -5449,7 +5589,7 @@
 
         function handleDrop(event) {
             event.preventDefault();
-            document.getElementById('drop-zone').classList.remove('border-brand-blue', 'bg-blue-50');
+            document.getElementById('drop-zone').classList.remove('border-brand-orange', 'bg-orange-50');
             simulateScan();
         }
 
@@ -5714,7 +5854,7 @@
                 // Change button style to "Following" temporarily
                 btnElement.innerHTML = '<i class="fas fa-check"></i> Following';
                 btnElement.classList.add('bg-brand-blue', 'text-white');
-                btnElement.classList.remove('bg-[#FFF0E5]', 'text-[#E65100]', 'dark:bg-orange-900/30');
+                btnElement.classList.remove('bg-[#FFF0E5]', 'text-[#1565C0]', 'dark:bg-orange-900/30');
                 btnElement.disabled = true;
 
                 const customerId = window.userState.uid;
@@ -5742,7 +5882,7 @@
                 showToast("Failed to follow shop.", "error");
                 btnElement.innerHTML = 'Follow';
                 btnElement.classList.remove('bg-brand-blue', 'text-white');
-                btnElement.classList.add('bg-[#FFF0E5]', 'text-[#E65100]', 'dark:bg-orange-900/30');
+                btnElement.classList.add('bg-[#FFF0E5]', 'text-[#1565C0]', 'dark:bg-orange-900/30');
                 btnElement.disabled = false;
             }
         };
@@ -5754,14 +5894,14 @@
         window.filterShops = (category) => {
             window.currentShopCategoryFilter = category;
             // Update UI buttons
-            const buttons = document.querySelectorAll('#cust-tab-shops button.rounded-full');
+            const buttons = document.querySelectorAll('#shops-filter-bar .shop-filter-btn');
             buttons.forEach(btn => {
                 if (btn.innerText.trim() === category) {
-                    btn.classList.add('bg-[#E65100]', 'text-white', 'shadow-md', 'shadow-orange-500/30');
-                    btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+                    btn.classList.add('bg-[#1565C0]', 'text-white', 'shadow-md', 'shadow-blue-500/30');
+                    btn.classList.remove('bg-slate-100', 'text-slate-700');
                 } else {
-                    btn.classList.remove('bg-[#E65100]', 'text-white', 'shadow-md', 'shadow-orange-500/30');
-                    btn.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+                    btn.classList.remove('bg-[#1565C0]', 'text-white', 'shadow-md', 'shadow-blue-500/30');
+                    btn.classList.add('bg-slate-100', 'text-slate-700');
                 }
             });
             window.renderShopsList();
@@ -5864,6 +6004,9 @@
                     if (window.currentShopCategoryFilter === 'Fashion') {
                         return s.storeCategory === 'Fashion' || s.storeCategory === 'Clothing & Retail' || s.storeCategory === 'Retail Stores' || s.storeCategory === 'Clothing';
                     }
+                    if (window.currentShopCategoryFilter === 'Groceries') {
+                        return s.storeCategory === 'Groceries' || s.storeCategory === 'General Store';
+                    }
                     return s.storeCategory === window.currentShopCategoryFilter;
                 });
             }
@@ -5880,14 +6023,14 @@
                     else if (shop.storeCategory === 'Fashion' || shop.storeCategory === 'Clothing & Retail' || shop.storeCategory === 'Clothing' || shop.storeCategory === 'Retail Stores') defaultPic = 'shop_fashion_1777984922819.png';
                     else if (shop.storeCategory === 'Groceries') defaultPic = 'shop_grocery_1777984994065.png';
                     else if (shop.storeCategory === 'Food') defaultPic = 'shop_food_1777985042110.png';
-                    else if (shop.storeCategory === 'General Store') defaultPic = 'https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=300&h=200';
+                    else if (shop.storeCategory === 'General Store') defaultPic = 'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=300&h=200';
 
                     let photoURL = shop.profilePic || shop.photoURL || defaultPic;
-                    if (photoURL.includes('unsplash.com')) photoURL = defaultPic;
+                    if (photoURL !== defaultPic && photoURL.includes('unsplash.com')) photoURL = defaultPic;
                     
                     const rating = shop.rating || 4.5;
                     listAll.innerHTML += `
-                        <div onclick="window.openStorefront('${shop.id}')" class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-700 cursor-pointer hover:shadow-md transition">
+                        <div onclick="window.openStorefront('${shop.id}')" class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm border border-slate-300 dark:border-slate-700 cursor-pointer hover:shadow-md transition">
                             <div class="h-32 w-full relative">
                                 <img src="${photoURL}" class="w-full h-full object-cover" alt="${shop.storeName}">
                                 <div class="absolute top-2 right-2 bg-white/90 backdrop-blur-sm px-2 py-1 rounded text-[10px] font-bold text-slate-800 shadow-sm">
@@ -5936,12 +6079,12 @@
                             productResults.forEach(p => {
                                 const offerBadge = p.offer ? `<div class="absolute top-2 left-2 bg-green-500 text-white text-[8px] font-bold px-1.5 py-0.5 rounded shadow-sm uppercase tracking-widest z-10">${p.offer}</div>` : '';
                                 listHome.innerHTML += `
-                                    <div onclick="window.openStorefront('${p.shopId}')" class="bg-white rounded-2xl p-3 shadow-sm border border-slate-100 flex flex-col justify-between relative overflow-hidden cursor-pointer hover:shadow-md transition">
+                                    <div onclick="window.openStorefront('${p.shopId}')" class="bg-white rounded-2xl p-3 shadow-sm border border-slate-300 flex flex-col justify-between relative overflow-hidden cursor-pointer hover:shadow-md transition">
                                         ${offerBadge}
                                         <img src="${p.img}" class="w-full h-24 object-cover rounded-xl mb-3">
                                         <h4 class="font-bold text-slate-900 text-xs mb-1 line-clamp-2 leading-snug">${p.name}</h4>
-                                        <span class="font-bold text-[#E65100] text-sm mb-2">\u20b9${p.price}</span>
-                                        <div class="flex items-center gap-1 bg-orange-50 border border-orange-100 rounded-md px-2 py-1 mt-auto">
+                                        <span class="font-bold text-[#1565C0] text-sm mb-2">\u20b9${p.price}</span>
+                                        <div class="flex items-center gap-1 bg-orange-50 border border-orange-200 rounded-md px-2 py-1 mt-auto">
                                             <i class="fas fa-store text-[8px] text-orange-400"></i>
                                             <span class="text-[9px] font-bold text-slate-600 truncate">${p.shopName || 'Local Shop'}</span>
                                         </div>
@@ -5961,10 +6104,10 @@
                                 else if (shop.storeCategory === 'Groceries') defaultPic = 'shop_grocery_1777984994065.png';
                                 else if (shop.storeCategory === 'Food') defaultPic = 'shop_food_1777985042110.png';
                                 let photoURL = shop.profilePic || shop.photoURL || defaultPic;
-                                if (photoURL.includes('unsplash.com')) photoURL = defaultPic;
+                                if (photoURL !== defaultPic && photoURL.includes('unsplash.com')) photoURL = defaultPic;
                                 const rating = shop.rating || 4.5;
                                 listHome.innerHTML += `
-                                    <div onclick="window.openStorefront('${shop.id}')" class="bg-white rounded-2xl p-4 flex gap-4 shadow-sm border border-slate-100 cursor-pointer mb-3">
+                                    <div onclick="window.openStorefront('${shop.id}')" class="bg-white rounded-2xl p-4 flex gap-4 shadow-sm border border-slate-300 cursor-pointer mb-3">
                                         <img src="${photoURL}" class="w-20 h-20 rounded-xl object-cover" alt="${shop.storeName}">
                                         <div class="flex-1 flex flex-col justify-center py-1">
                                             <h4 class="font-display font-medium text-slate-900 text-[15px] mb-0.5">${shop.storeName || 'Unnamed Shop'}</h4>
@@ -5988,14 +6131,14 @@
                         else if (shop.storeCategory === 'Fashion' || shop.storeCategory === 'Clothing & Retail' || shop.storeCategory === 'Clothing' || shop.storeCategory === 'Retail Stores') defaultPic = 'shop_fashion_1777984922819.png';
                         else if (shop.storeCategory === 'Groceries') defaultPic = 'shop_grocery_1777984994065.png';
                         else if (shop.storeCategory === 'Food') defaultPic = 'shop_food_1777985042110.png';
-                        else if (shop.storeCategory === 'General Store') defaultPic = 'https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=300&h=200';
+                        else if (shop.storeCategory === 'General Store') defaultPic = 'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=300&h=200';
 
                         let photoURL = shop.profilePic || shop.photoURL || defaultPic;
-                        if (photoURL.includes('unsplash.com')) photoURL = defaultPic;
+                        if (photoURL !== defaultPic && photoURL.includes('unsplash.com')) photoURL = defaultPic;
 
                         const rating = shop.rating || 4.5;
                         listHome.innerHTML += `
-                            <div onclick="window.openStorefront('${shop.id}')" class="bg-white rounded-2xl p-4 flex gap-4 shadow-sm border border-slate-100 cursor-pointer">
+                            <div onclick="window.openStorefront('${shop.id}')" class="bg-white rounded-2xl p-4 flex gap-4 shadow-sm border border-slate-300 cursor-pointer">
                                 <img src="${photoURL}" class="w-24 h-24 rounded-xl object-cover" alt="${shop.storeName}">
                                 <div class="flex-1 flex flex-col justify-center py-1">
                                     <div class="flex justify-between items-start mb-1">
@@ -6022,13 +6165,7 @@
             shopDiscoverySyncActive = true;
             console.log("initShopDiscoverySync: Starting listener (Public Merchants Collection)");
 
-            // Setup category filter buttons listeners
-            setTimeout(() => {
-                const buttons = document.querySelectorAll('#cust-tab-shops button.rounded-full');
-                buttons.forEach(btn => {
-                    btn.onclick = () => window.filterShops(btn.innerText.trim());
-                });
-            }, 500);
+            // Filter buttons have inline onclick handlers, no delayed setup needed
 
             const q = window.collection(window.db, "merchants");
             window.onSnapshot(q, (snap) => {
@@ -6078,7 +6215,7 @@
                 if(el) el.classList.add('hidden');
                 const navBtn = document.getElementById('cust-nav-' + t);
                 if(navBtn) {
-                    navBtn.className = "flex flex-col items-center gap-1 text-slate-400 transition-colors";
+                    navBtn.className = "flex flex-col items-center gap-1 text-slate-600 transition-colors";
                 }
             });
 
@@ -6087,7 +6224,7 @@
             
             if(activeEl) activeEl.classList.remove('hidden');
             if(activeNavBtn) {
-                activeNavBtn.className = "flex flex-col items-center gap-1 text-[#E65100] transition-colors";
+                activeNavBtn.className = "flex flex-col items-center gap-1 text-[#1565C0] transition-colors";
             }
 
             const titles = {
@@ -6118,10 +6255,10 @@
             else if (shop.storeCategory === 'Fashion' || shop.storeCategory === 'Clothing & Retail' || shop.storeCategory === 'Clothing' || shop.storeCategory === 'Retail Stores') defaultPic = 'shop_fashion_1777984922819.png';
             else if (shop.storeCategory === 'Groceries') defaultPic = 'shop_grocery_1777984994065.png';
             else if (shop.storeCategory === 'Food') defaultPic = 'shop_food_1777985042110.png';
-            else if (shop.storeCategory === 'General Store') defaultPic = 'https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=300&h=200';
+            else if (shop.storeCategory === 'General Store') defaultPic = 'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=300&h=200';
             
             let photoURL = shop.profilePic || shop.photoURL || defaultPic;
-            if (photoURL.includes('unsplash.com')) photoURL = defaultPic;
+            if (photoURL !== defaultPic && photoURL.includes('unsplash.com')) photoURL = defaultPic;
             document.getElementById('storefront-img').src = photoURL;
 
             const catalog = window.getMockShopCatalog(shop);
@@ -6131,13 +6268,13 @@
             catalog.products.forEach(p => {
                 const offerBadge = p.offer ? `<div class="absolute top-2 left-2 bg-green-500 text-white text-[9px] font-bold px-2 py-0.5 rounded-md shadow-sm uppercase tracking-widest z-10">${p.offer}</div>` : '';
                 grid.innerHTML += `
-                    <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-100 flex flex-col justify-between relative overflow-hidden">
+                    <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-300 flex flex-col justify-between relative overflow-hidden">
                         ${offerBadge}
                         <img src="${p.img}" class="w-full h-24 object-cover rounded-xl mb-3">
                         <h4 class="font-bold text-slate-900 text-xs mb-1 line-clamp-2 leading-snug">${p.name}</h4>
                         <div class="flex items-center justify-between mt-2">
-                            <span class="font-bold text-[#E65100] text-sm">₹${p.price}</span>
-                            <button onclick="showToast('Added to cart', 'success')" class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-[#E65100] hover:text-white transition"><i class="fas fa-plus text-[10px]"></i></button>
+                            <span class="font-bold text-[#1565C0] text-sm">₹${p.price}</span>
+                            <button onclick="showToast('Added to cart', 'success')" class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-[#1565C0] hover:text-white transition"><i class="fas fa-plus text-[10px]"></i></button>
                         </div>
                     </div>
                 `;
@@ -6148,7 +6285,7 @@
             if (catalog.offers.length === 0) offersList.innerHTML = '<p class="text-xs text-slate-400">No active offers.</p>';
             catalog.offers.forEach(o => {
                 offersList.innerHTML += `
-                    <div class="bg-orange-50 border border-orange-100 rounded-xl p-4 flex gap-3 items-center">
+                    <div class="bg-orange-50 border border-orange-200 rounded-xl p-4 flex gap-3 items-center">
                         <div class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-500 shrink-0">
                             <i class="fas fa-tag"></i>
                         </div>
@@ -6193,7 +6330,7 @@
                         case 'summer':
                             gradient = "linear-gradient(135deg, #F5A623 0%, #FF7043 100%)";
                             badgeText = "HOT DEALS";
-                            btnColor = "bg-white text-[#E65100]";
+                            btnColor = "bg-white text-[#1565C0]";
                             textPColor = "text-orange-50";
                             borderColor = "border-orange-300";
                             defaultImg = "summer_object_1777715307727.png";
@@ -6225,9 +6362,9 @@
                             break;
                         case 'diwali':
                         default:
-                            gradient = "linear-gradient(135deg, #E65100 0%, #BF360C 100%)";
+                            gradient = "linear-gradient(135deg, #1565C0 0%, #BF360C 100%)";
                             badgeText = "LIMITED TIME";
-                            btnColor = "bg-white text-[#E65100]";
+                            btnColor = "bg-white text-[#1565C0]";
                             textPColor = "text-orange-50";
                             borderColor = "border-orange-200";
                             defaultImg = "diya.png";
@@ -6347,7 +6484,7 @@
                         const dateStr = tx.createdAt ? new Date(tx.createdAt.seconds * 1000).toLocaleString() : 'Just now';
                         
                         txContainer.innerHTML += `
-                            <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 flex items-center justify-between shadow-sm border border-slate-100 dark:border-slate-700">
+                            <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 flex items-center justify-between shadow-sm border border-slate-300 dark:border-slate-700">
                                 <div class="flex items-center gap-3">
                                     <div class="w-10 h-10 rounded-xl bg-${color}-50 dark:bg-${color}-900/20 flex items-center justify-center text-${color}-500">
                                         <i class="fas ${icon}"></i>
@@ -6441,10 +6578,10 @@
                         const icon = catIcons[w.category] || 'fa-box';
 
                         listEl.innerHTML += `
-                            <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-100 dark:border-slate-700 shadow-sm ${isUrgent ? 'border-l-4 border-l-amber-400' : ''} ${isExpired ? 'opacity-60 border-l-4 border-l-red-400' : ''}">
+                            <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-300 dark:border-slate-700 shadow-sm ${isUrgent ? 'border-l-4 border-l-amber-400' : ''} ${isExpired ? 'opacity-60 border-l-4 border-l-red-400' : ''}">
                                 <div class="flex items-start justify-between mb-3">
                                     <div class="flex items-center gap-3">
-                                        <div class="w-10 h-10 rounded-xl bg-[#FFF0E5] dark:bg-orange-900/30 flex items-center justify-center text-[#E65100]">
+                                        <div class="w-10 h-10 rounded-xl bg-[#E8F0FE] dark:bg-orange-900/30 flex items-center justify-center text-[#1565C0]">
                                             <i class="fas ${icon}"></i>
                                         </div>
                                         <div>
@@ -6685,7 +6822,7 @@
             class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
             <div
                 class="bg-white dark:bg-slate-800 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-zoom-in">
-                <div class="flex justify-between items-center p-6 border-b border-slate-100 dark:border-slate-700">
+                <div class="flex justify-between items-center p-6 border-b border-slate-200 dark:border-slate-700">
                     <h3 class="font-bold text-slate-900 dark:text-white">New Folder</h3>
                     <button onclick="toggleModal('modal-new-folder', false)"
                         class="text-slate-400 hover:text-slate-600 transition">
@@ -6698,7 +6835,7 @@
                             class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Folder
                             Name</label>
                         <input type="text" id="input-folder-name" required
-                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:border-brand-blue transition"
+                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:border-brand-orange transition"
                             placeholder="e.g. Invoices 2024">
                     </div>
                     <div class="flex gap-3 pt-2">
@@ -6717,7 +6854,7 @@
             class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
             <div
                 class="bg-white dark:bg-slate-800 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-zoom-in">
-                <div class="flex justify-between items-center p-6 border-b border-slate-100 dark:border-slate-700">
+                <div class="flex justify-between items-center p-6 border-b border-slate-200 dark:border-slate-700">
                     <h3 class="font-bold text-slate-900 dark:text-white">Upload File</h3>
                     <button onclick="toggleModal('modal-add-file', false)"
                         class="text-slate-400 hover:text-slate-600 transition">
@@ -6731,8 +6868,8 @@
                             class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Choose
                             File</label>
                         <div onclick="document.getElementById('input-file-upload').click()"
-                            class="w-full p-8 rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-600 transition cursor-pointer bg-slate-50 dark:bg-slate-900 text-center">
-                            <i class="fas fa-cloud-upload-alt text-3xl text-blue-400 mb-2"></i>
+                            class="w-full p-8 rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700 hover:border-orange-400 dark:hover:border-orange-600 transition cursor-pointer bg-slate-50 dark:bg-slate-900 text-center">
+                            <i class="fas fa-cloud-upload-alt text-3xl text-orange-400 mb-2"></i>
                             <p id="file-drop-label" class="text-sm font-medium text-slate-500">Click to choose a file
                             </p>
                             <p class="text-[10px] text-slate-400 mt-1">Max 50 MB</p>
@@ -6746,7 +6883,7 @@
                             class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Target
                             Folder</label>
                         <select id="select-file-folder"
-                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:border-brand-blue transition font-bold text-slate-600 dark:text-slate-300">
+                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:border-brand-orange transition font-bold text-slate-600 dark:text-slate-300">
                             <option value="">No Folder (Root)</option>
                         </select>
                     </div>
@@ -6755,7 +6892,7 @@
                         <div class="flex justify-between items-center mb-1">
                             <span
                                 class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Uploading</span>
-                            <span id="upload-progress-text" class="text-xs font-bold text-blue-600">0%</span>
+                            <span id="upload-progress-text" class="text-xs font-bold text-[#E65100]">0%</span>
                         </div>
                         <div class="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-2 overflow-hidden">
                             <div id="upload-progress-bar"
@@ -6784,7 +6921,7 @@
             class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
             <div
                 class="bg-white dark:bg-slate-800 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-zoom-in">
-                <div class="flex justify-between items-center p-6 border-b border-slate-100 dark:border-slate-700">
+                <div class="flex justify-between items-center p-6 border-b border-slate-200 dark:border-slate-700">
                     <h3 class="font-bold text-slate-900 dark:text-white">New Quick Note</h3>
                     <button onclick="toggleModal('modal-new-note', false)"
                         class="text-slate-400 hover:text-slate-600 transition">
@@ -6796,14 +6933,14 @@
                         <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Note
                             Title</label>
                         <input type="text" id="input-note-title" required
-                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:border-brand-blue transition"
+                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:border-brand-orange transition"
                             placeholder="e.g. Supplier Contact">
                     </div>
                     <div>
                         <label
                             class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Content</label>
                         <textarea id="input-note-content"
-                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:border-brand-blue transition resize-none h-32"
+                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:border-brand-orange transition resize-none h-32"
                             placeholder="Type your note here..."></textarea>
                     </div>
                     <div class="flex gap-3 pt-2">
@@ -6822,7 +6959,7 @@
             class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
             <div
                 class="bg-white dark:bg-slate-800 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-zoom-in">
-                <div class="flex justify-between items-center p-6 border-b border-slate-100 dark:border-slate-700">
+                <div class="flex justify-between items-center p-6 border-b border-slate-200 dark:border-slate-700">
                     <h3 class="font-bold text-slate-900 dark:text-white">Add Team Member</h3>
                     <button onclick="toggleModal('modal-add-member', false)"
                         class="text-slate-400 hover:text-slate-600 transition">
@@ -6834,14 +6971,14 @@
                         <label
                             class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Name</label>
                         <input type="text" id="input-member-name" required
-                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:border-brand-blue transition"
+                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:border-brand-orange transition"
                             placeholder="e.g. John Doe">
                     </div>
                     <div>
                         <label
                             class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Role</label>
                         <input type="text" id="input-member-role"
-                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:border-brand-blue transition"
+                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:border-brand-orange transition"
                             placeholder="e.g. Sales Manager">
                     </div>
                     <div class="flex gap-3 pt-2">
@@ -6859,7 +6996,7 @@
             class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
             <div
                 class="bg-white dark:bg-slate-800 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-zoom-in">
-                <div class="flex justify-between items-center p-6 border-b border-slate-100 dark:border-slate-700">
+                <div class="flex justify-between items-center p-6 border-b border-slate-200 dark:border-slate-700">
                     <h3 class="font-bold text-slate-900 dark:text-white">Receive Payment</h3>
                     <button onclick="toggleModal('modal-receive-payment', false)"
                         class="text-slate-400 hover:text-slate-600 transition">
@@ -6871,7 +7008,7 @@
                     <input type="hidden" id="receive-payment-total">
                     <input type="hidden" id="receive-payment-paid">
                     
-                    <div class="p-4 bg-orange-50 dark:bg-orange-900/10 rounded-xl border border-orange-100 dark:border-orange-800/30 mb-4">
+                    <div class="p-4 bg-orange-50 dark:bg-orange-900/10 rounded-xl border border-orange-200 dark:border-orange-800/30 mb-4">
                         <p class="text-xs text-orange-600 dark:text-orange-400 font-bold mb-1">Balance Due</p>
                         <h4 class="text-2xl font-black text-slate-900 dark:text-white" id="receive-payment-balance-display">₹0</h4>
                     </div>
@@ -6879,7 +7016,7 @@
                     <div>
                         <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Amount Received (₹)</label>
                         <input type="number" id="input-payment-amount" required min="1" step="0.01"
-                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:border-brand-blue transition font-mono text-lg"
+                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:border-brand-orange transition font-mono text-lg"
                             placeholder="Enter amount">
                     </div>
                     
@@ -6887,7 +7024,7 @@
                         <button type="button" onclick="toggleModal('modal-receive-payment', false)"
                             class="flex-1 px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition">Cancel</button>
                         <button type="submit" id="btn-submit-payment"
-                            class="flex-1 px-4 py-3 bg-brand-blue text-white rounded-xl font-bold hover:bg-blue-700 transition flex items-center justify-center gap-2">
+                            class="flex-1 px-4 py-3 bg-[#E65100] text-white rounded-xl font-bold hover:bg-orange-700 transition flex items-center justify-center gap-2">
                             <i class="fas fa-check"></i> Update
                         </button>
                     </div>
@@ -6934,7 +7071,7 @@
         <!-- Add Staff Modal -->
         <div id="modal-add-staff" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
             <div class="bg-white dark:bg-slate-800 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-zoom-in">
-                <div class="flex justify-between items-center p-6 border-b border-slate-100 dark:border-slate-700">
+                <div class="flex justify-between items-center p-6 border-b border-slate-200 dark:border-slate-700">
                     <h3 class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
                         <i class="fas fa-user-plus text-[#E65100]"></i> Add Team Member
                     </h3>
@@ -6946,12 +7083,12 @@
                     <div>
                         <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Full Name</label>
                         <input type="text" id="input-staff-name" required
-                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:border-brand-blue transition text-sm">
+                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:border-brand-orange transition text-sm">
                     </div>
                     <div>
                         <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Role / Position</label>
                         <select id="input-staff-role" required
-                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:border-brand-blue transition text-sm text-slate-700 dark:text-slate-300">
+                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:border-brand-orange transition text-sm text-slate-700 dark:text-slate-300">
                             <option value="Sales">Sales Associate</option>
                             <option value="Cashier">Cashier</option>
                             <option value="Manager">Manager</option>
@@ -6961,13 +7098,13 @@
                     <div>
                         <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Monthly Base Salary (₹)</label>
                         <input type="number" id="input-staff-salary" required min="0" step="100"
-                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:border-brand-blue transition text-sm font-mono">
+                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:border-brand-orange transition text-sm font-mono">
                     </div>
                     <div class="flex gap-3 pt-4">
                         <button type="button" onclick="toggleModal('modal-add-staff', false)"
                             class="flex-1 px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition">Cancel</button>
                         <button type="submit" id="btn-submit-staff"
-                            class="flex-1 px-4 py-3 bg-brand-blue text-white rounded-xl font-bold hover:bg-blue-700 transition">Save Employee</button>
+                            class="flex-1 px-4 py-3 bg-[#E65100] text-white rounded-xl font-bold hover:bg-orange-700 transition">Save Employee</button>
                     </div>
                 </form>
             </div>
@@ -6976,7 +7113,7 @@
         <!-- Pay Salary Modal -->
         <div id="modal-pay-salary" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
             <div class="bg-white dark:bg-slate-800 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-zoom-in">
-                <div class="flex justify-between items-center p-6 border-b border-slate-100 dark:border-slate-700 bg-blue-50/50 dark:bg-blue-900/10">
+                <div class="flex justify-between items-center p-6 border-b border-slate-200 dark:border-slate-700 bg-blue-50/50 dark:bg-blue-900/10">
                     <h3 class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
                         <i class="fas fa-wallet text-[#E65100]"></i> Pay Salary
                     </h3>
@@ -6987,7 +7124,7 @@
                 <form onsubmit="handlePaySalarySubmit(event)" class="p-6 space-y-4">
                     <input type="hidden" id="pay-salary-staff-id">
                     
-                    <div class="flex justify-between items-center p-4 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-700">
+                    <div class="flex justify-between items-center p-4 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
                         <div>
                             <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Base Salary</p>
                             <p class="font-mono font-bold text-slate-900 dark:text-white" id="pay-salary-base">₹0</p>
@@ -7005,7 +7142,7 @@
                         </label>
                         <input type="hidden" id="pay-salary-due-hidden">
                         <input type="number" id="input-salary-amount" required min="1" step="0.01"
-                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:border-brand-blue transition font-mono text-lg text-slate-900 dark:text-white"
+                            class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:border-brand-orange transition font-mono text-lg text-slate-900 dark:text-white"
                             placeholder="Enter amount">
                     </div>
                     
@@ -7013,7 +7150,7 @@
                         <button type="button" onclick="toggleModal('modal-pay-salary', false)"
                             class="flex-1 px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition">Cancel</button>
                         <button type="submit" id="btn-submit-salary"
-                            class="flex-1 px-4 py-3 bg-brand-blue text-white rounded-xl font-bold hover:bg-blue-700 transition flex items-center justify-center gap-2">
+                            class="flex-1 px-4 py-3 bg-[#E65100] text-white rounded-xl font-bold hover:bg-orange-700 transition flex items-center justify-center gap-2">
                             <i class="fas fa-check"></i> Record Payment
                         </button>
                     </div>
